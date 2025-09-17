@@ -1,0 +1,76 @@
+{
+  "name": "nextify-converter",
+  "version": "1.0.0",
+  "description": "Convert HTML/CSS/JS projects to production-ready Next.js applications",
+  "main": "dist/server/index.js",
+  "bin": {
+    "nextify": "dist/cli/index.js"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "nodemon --watch src/server --ext ts --exec tsx src/server/index.ts",
+    "dev:client": "cd src/client && npm run dev",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc --project tsconfig.server.json",
+    "build:client": "cd src/client && npm run build",
+    "start": "node dist/server/index.js",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "nextjs",
+    "html",
+    "converter",
+    "react",
+    "typescript",
+    "web-development"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5",
+    "cheerio": "^1.0.0-rc.12",
+    "commander": "^11.1.0",
+    "archiver": "^6.0.1",
+    "extract-zip": "^2.0.1",
+    "fs-extra": "^11.1.1",
+    "chalk": "^5.3.0",
+    "ora": "^7.0.1",
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0",
+    "html-react-parser": "^5.0.0",
+    "postcss": "^8.4.31",
+    "postcss-scss": "^4.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "@types/express": "^4.17.20",
+    "@types/multer": "^1.4.8",
+    "@types/cors": "^2.8.15",
+    "@types/cheerio": "^0.22.33",
+    "@types/fs-extra": "^11.0.3",
+    "@types/archiver": "^6.0.2",
+    "@types/extract-zip": "^2.0.1",
+    
+    "@types/jest": "^29.5.6",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.2.2",
+    "tsx": "^3.14.0",
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "eslint": "^8.51.0",
+    "@typescript-eslint/eslint-plugin": "^6.8.0",
+    "@typescript-eslint/parser": "^6.8.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
